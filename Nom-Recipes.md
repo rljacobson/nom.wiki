@@ -63,20 +63,16 @@ pub fn pinline_comment<'a, E: ParseError<&'a str>>(i: &'a str) -> IResult<&'a st
 Parsing identifiers that may start with a letter (or underscore) and may contain underscores, letters and numbers may be parsed like this:
 
 ```rust
-use nom::bytes::complete::take_while;
-use nom::character::{is_alpha, is_alphanumeric};
-use nom::combinator::map;
-use nom::sequence::pair;
-
-map(
+pub fn identifier(i: &str) -> IResult<&str, &str> {
+  recognize(
     pair(
-        take_while(|c: char| is_alpha(c as u8) || c == '_'),
-        take_while(|c: char| is_alphanumeric(c as u8) || c == '_'),
-    ),
-    |(a, b)| format!("{}{}", a, b),
-)(input)
+      alt((alpha1, tag("_"))),
+      alphanumeric0,
+    )
+  )(i)
+}
 ```
 
 Let's say we apply this to the identifier `hello_world123abc`.
-The first `take_while` parser would recognise `hello_world`. The `pair` combinator ensures that `123abc` will be piped to the next `take_while` parser, which recognises every remaining character.
-Bow, the `pair` combinator returns a tuple of the results of its sub-parsers, using `map` we apply a function that gives us a proper `String` in return.
+The first `alt` parser would recognize `hello_world`. The `pair` combinator ensures that `123abc` will be piped to the next `alphanumeric0` parser, which recognizes every remaining character.
+However, the `pair` combinator returns a tuple of the results of its sub-parsers. The `recognize` parser produces a `&str` of the input text that was parsed.
