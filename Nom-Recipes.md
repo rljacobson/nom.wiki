@@ -55,3 +55,26 @@ pub fn pinline_comment<'a, E: ParseError<&'a str>>(i: &'a str) -> IResult<&'a st
   )(i)
 }
 ```
+
+### `Identifiers`
+
+Parsing identifiers that may start with a letter and contain underscores, letters and numbers may be parsed like this:
+
+```
+use nom::bytes::complete::take_while;
+use nom::character::{complete::alpha1, is_alphanumeric};
+use nom::combinator::map;
+use nom::sequence::pair;
+
+map(
+    pair(
+        alpha1,
+        take_while(|c: char| is_alphanumeric(c as u8) || c == '_'),
+    ),
+    |(a, b)| format!("{}{}", a, b),
+)(input)
+```
+
+let's say we apply this to the identifier `hello_world123`.
+The `alpha1` parser would recognise `hello`. The `pair` combinator ensures that `_world123` will be piped to the `take_while` parser, which recognises every remaining character.
+Bow, the `pair` combinator returns a tuple of the results of its sub-parsers, using `map` we apply a function that gives us a proper `String` in return.
