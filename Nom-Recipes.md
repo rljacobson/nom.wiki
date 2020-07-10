@@ -62,7 +62,7 @@ pub fn pinline_comment<'a, E: ParseError<&'a str>>(i: &'a str) -> IResult<&'a st
 
 Parsing identifiers that may start with a letter (or underscore) and may contain underscores, letters and numbers may be parsed like this:
 
-```
+```rust
 use nom::bytes::complete::take_while;
 use nom::character::{is_alpha, is_alphanumeric};
 use nom::combinator::map;
