@@ -2,7 +2,25 @@
 
 These are short recipes for accomplishing common tasks with nom.
 
+* [Whitespace](#whitespace)
+  + [Wrapper combinators that eat whitespace before and after a parser](#wrapper-combinators-that-eat-whitespace-before-and-after-a-parser)
+* [Comments](#comments)
+  + [`// C++/EOL-style comments`](#----c---eol-style-comments-)
+  + [`/* C-style comments */`](#----c-style-comments----)
+* [Identifiers](#identifiers)
+  + [`Rust-Style Identifiers`](#-rust-style-identifiers-)
+* [Literal Values](#literal-values)
+  + [Escaped Strings](#escaped-strings)
+  + [Integers](#integers)
+    - [Hexadecimal](#hexadecimal)
+    - [Octal](#octal)
+    - [Binary](#binary)
+    - [Decimal](#decimal)
+  + [Floating Point Numbers](#floating-point-numbers)
+
 ## Whitespace
+
+
 
 ### Wrapper combinators that eat whitespace before and after a parser
 
@@ -30,6 +48,7 @@ To eat only trailing whitespace, replace `delimited(...)` with `terminated(&inne
 ### `// C++/EOL-style comments`
 
 This version does not consume the newline character and returns an output of `()`.
+
 ```rust
 pub fn peol_comment<'a, E: ParseError<&'a str>>(i: &'a str) -> IResult<&'a str, (), E>
 {
@@ -83,7 +102,7 @@ However, the `pair` combinator returns a tuple of the results of its sub-parsers
 
 This is [one of the examples](https://github.com/Geal/nom/blob/master/examples/string.rs) in the examples directory.
 
-### Hexadecimal, Binary, Octal, and Decimal Integers
+### Integers
 
 The following recipes all return string slices rather than integer values. How to obtain an integer value instead is demonstrated for hexadecimal integers. The others are similar.
 
