@@ -86,7 +86,7 @@ pub fn identifier(i: &str) -> IResult<&str, &str> {
   recognize(
     pair(
       alt((alpha1, tag("_"))),
-      alphanumeric0,
+      take_while(|c: char| is_alphanumeric(c as u8) || c == '_'),
     )
   )(i)
 }
